@@ -1,0 +1,57 @@
+name: Coastal observations
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coastal-observations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      REPO_URL: https://github.com/${{ github.repository }}.git
+    steps:
+      - name: Fetch and validate the latest water levels
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only fetch the two source files at the triggering commit, anonymously.
+          git init -q
+          git remote add origin "$REPO_URL"
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD -- assets/data.js tools/snapshot.js
+          node tools/snapshot.js "$RUNNER_TEMP/latest.json"
+
+      - name: Publish only latest.json on the readings branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/readings"
+          if [[ -n "$(git ls-remote --heads origin refs/heads/readings)" ]]; then
+            git clone -q --single-branch --depth=1 --branch readings "$REPO_URL" "$out"
+            [[ "$(git -C "$out" ls-files)" == latest.json && ! -L "$out/latest.json" ]]
+          else
+            git init -q --initial-branch=readings "$out"
+            git -C "$out" remote add origin "$REPO_URL"
+          fi
+          cd "$out"
+          cp "$RUNNER_TEMP/latest.json" latest.json
+          git add -- latest.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Refresh coastal observations'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/readings

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061722">
+<meta name="description" content="Het getij bij Kijkduin en Scheveningen. Bekijk eb, vloed, wind en golven in een bewegend kustlandschap. Live tides and sea weather on the Dutch coast.">
+<title>Astra Getij · Kijkduin en Scheveningen</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/coast.css">
+<script defer src="assets/sea.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/tide.js"></script>
+<script defer src="assets/graph.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wave" viewBox="0 0 36 28"><path d="M2 7Q8 2 18 7T34 7 M2 14Q8 9 18 14T34 14 M2 21Q8 16 18 21T34 21"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="close-ico" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="wind" viewBox="0 0 28 28"><path d="M3 10h11a3.3 3.3 0 1 0-3.3-3.3M2 14h19a3.4 3.4 0 1 0-3.4-3.4M5 18h10a3.2 3.2 0 1 1-3.2 3.2"/></symbol>
+<symbol id="sea" viewBox="0 0 28 28"><path d="M3 15q3-4 6 0t6 0 6 0 5 0M3 21q3-4 6 0t6 0 6 0 5 0M3 9q3-4 6 0t6 0 6 0 5 0"/></symbol>
+<symbol id="temp" viewBox="0 0 28 28"><path d="M10 15V6a3 3 0 0 1 6 0v9a5.5 5.5 0 1 1-6 0ZM13 10v10m7-13h3m-3 4h2"/><circle cx="13" cy="19.8" r="1.7"/></symbol>
+<symbol id="rise" viewBox="0 0 24 24"><path d="M3 21 21 3M5 3h16v16"/></symbol>
+<symbol id="set" viewBox="0 0 24 24"><path d="M3 3 21 21M5 21h16V5"/></symbol>
+<symbol id="pause-ico" viewBox="0 0 24 24"><path stroke-width="2.6" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+<symbol id="refresh-ico" viewBox="0 0 24 24"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2 7"/></symbol>
+</defs></svg>
+<main id="coast">
+<div id="sky" aria-hidden="true"><canvas id="water"></canvas></div>
+<header>
+<div class="brand"><svg><use href="#wave"/></svg>Astra Getij</div>
+<nav aria-label="Menu">
+<a class="optional" href="https://urbantechmonk.gumroad.com/coffee" target="_blank" rel="noopener noreferrer"><svg><use href="#cup"/></svg><span data-copy="donate">Doneer</span></a>
+<a class="optional" href="Downloads/Astra-Getij-1.0-macOS.zip" download><svg><use href="#download"/></svg>macOS</a>
+<div class="languages" role="group" aria-label="Taal / Language"><button lang="nl" data-lang="nl" aria-pressed="true">NL</button><button lang="en" data-lang="en" aria-pressed="false">EN</button></div>
+<button id="pause" class="icon" aria-label="Pauzeer animatie"><svg><use href="#pause-ico"/></svg></button>
+<button id="about" class="icon" aria-label="Informatie"><svg><use href="#more"/></svg></button>
+<button id="full" class="icon" aria-label="Volledig scherm"><svg><use href="#expand"/></svg></button>
+</nav>
+</header>
+<section class="hero">
+<div class="position"><div class="location">Kijkduin <span>·</span> Loosduinen</div>
+<div aria-live="polite"><h1 id="tide">Getij laden</h1><p id="trend"></p></div>
+<p id="reading"></p></div>
+<div class="clock"><time id="clock"></time><span id="date"></span></div>
+</section>
+<section class="data">
+<div class="tides">
+<div class="turns" id="turns"></div>
+<div class="graph" id="graph" role="img" aria-label="Getijcurve">
+<svg id="plot" xmlns="http://www.w3.org/2000/svg"></svg>
+<output hidden class="tooltip" id="tooltip"></output>
+</div>
+</div>
+<div class="weather" id="weather"></div>
+</section>
+<footer>
+<span id="status"></span>
+<span class="key"><i></i><span data-copy="measured">Meting</span><i></i><span data-copy="prediction">Verwachting</span></span>
+<span id="air"></span>
+</footer>
+<div class="mobile-links">
+<a href="https://urbantechmonk.gumroad.com/coffee" target="_blank" rel="noopener noreferrer"><svg><use href="#cup"/></svg><span data-copy="donate">Doneer</span></a>
+<a href="Downloads/Astra-Getij-1.0-macOS.zip" download><svg><use href="#download"/></svg>macOS</a>
+<a href="https://github.com/rpg86x/astra-getij">GitHub</a>
+</div>
+<noscript>Schakel JavaScript in voor de getijden. Enable JavaScript to see the tide.</noscript>
+</main>
+<dialog id="panel" aria-labelledby="info-heading">
+<button id="close" class="icon" aria-label="Sluiten"><svg><use href="#close-ico"/></svg></button>
+<h2 id="info-heading" data-copy="details">Kustgegevens</h2>
+<p id="description"></p><p id="surge"></p>
+<div id="table"></div>
+<p class="notice" data-copy="notice"></p>
+<div class="credit"><a href="https://waterinfo.rws.nl/" target="_blank" rel="noopener">Waterinfo</a> · <a href="https://waterberichtgeving.rws.nl/dynamisch/hmc-api/hmc-api.html" target="_blank" rel="noopener">RWS HMC</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://github.com/rpg86x/astra-getij">GitHub</a></div>
+<div id="sync"><span id="updated"></span><button id="refresh"><svg><use href="#refresh-ico"/></svg><span data-copy="refresh">Verversen</span></button></div>
+<div class="actions">
+<a href="Downloads/Astra-Getij-1.0-macOS.zip" download><svg><use href="#download"/></svg><span data-copy="mac"></span></a>
+<a href="https://urbantechmonk.gumroad.com/coffee" target="_blank" rel="noopener noreferrer"><svg><use href="#cup"/></svg><span data-copy="coffee"></span></a>
+</div>
+</dialog>
+</body></html>

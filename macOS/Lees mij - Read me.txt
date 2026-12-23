@@ -1,0 +1,64 @@
+Astra Getij 1.0  ·  macOS 13+  ·  Apple Silicon & Intel
+Kijkduin / Loosduinen  ·  Nederlands & English
+
+Nederlands
+
+Open ‘Astra Getij.app’ voor de schermvullende animatie. Voor gebruik als
+schermbeveiliging kun je ‘Astra Getij.saver’ afzonderlijk openen en installeren
+als je versie van macOS dit ondersteunt. De bestanden zijn lokaal ondertekend
+en niet door Apple genotariseerd. macOS kan ze daarom blokkeren.
+
+De app begint in het Nederlands en onthoudt je taalkeuze. In de app werken
+de volgende toetsen en muisknoppen.
+
+  T                    Nederlands of Engels kiezen
+  I of rechtsklik      Kustgegevens openen of sluiten
+  R                    Nieuwe gegevens opvragen
+  D bij Kustgegevens   De vrijwillige donatiepagina van Gumroad openen
+  Esc                  Het infovenster sluiten of de animatie beëindigen
+  Klik of spatie       De animatie beëindigen
+  Command-Q            De app afsluiten
+
+De schermbeveiliging heeft eigen opties voor de taal en een vrijwillige
+donatieknop. Gebruik de app om alle gegevens te bekijken.
+
+De kust is een artistieke weergave van Kijkduin. Het getij is gebaseerd op
+Scheveningen. De tijd is die van Nederland. De waterstand staat in cm ten
+opzichte van NAP. De golfhoogte betreft de open zee. De branding kan afwijken.
+
+De app en schermbeveiliging vragen via internet gegevens op bij Rijkswaterstaat
+en Open-Meteo voor vaste locaties. Ze bewaren de laatste gegevens lokaal.
+Metingen en verwachtingen kunnen vertraagd zijn. Alleen ter informatie.
+Gebruik de animatie niet voor navigatie of om te bepalen of zwemmen veilig is.
+
+English
+
+Open Astra Getij.app for the full-screen animation. You can also open and
+install Astra Getij.saver separately if your version of macOS supports it.
+The files are ad hoc signed and have not been notarized by Apple. macOS may
+block them.
+
+The app starts in Dutch and remembers your language choice. App controls
+
+  T                    Switch between English and Dutch
+  I or right-click     Open or close Coastal data
+  R                    Request updated data
+  D in Coastal data    Open the optional donation page on Gumroad
+  Esc                  Close the panel or quit the animation
+  Click or Space       Quit the animation
+  Command-Q            Quit the app
+
+The screen saver has its own language selector and optional donation button
+in its settings. Use the app to view the full details.
+
+The artwork depicts Kijkduin. Tides refer to Scheveningen. Times are local to
+the Netherlands. Water levels are in centimetres relative to NAP, the Dutch
+vertical datum. The wave height is offshore. Surf conditions may differ.
+
+The app and screen saver use the internet to request data for fixed locations
+from Rijkswaterstaat and Open-Meteo. The latest data are cached locally.
+Readings and forecasts may be delayed. For information only. Do not rely on
+the animation for navigation or swimming decisions.
+
+Bronnen / Sources   Bronnen.txt
+Vrijwillige donatie / Optional donation   https://urbantechmonk.gumroad.com/coffee
