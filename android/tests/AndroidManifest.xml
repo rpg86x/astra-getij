@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="nl.rpg86x.astragetij.tests">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+  <application android:label="Astra Getij tests" />
+  <instrumentation android:name=".WebTest" android:targetPackage="nl.rpg86x.astragetij" />
+</manifest>

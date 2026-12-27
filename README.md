@@ -1,5 +1,7 @@
 # Astra Getij
 
+**[Download Android APK](android/downloads/Astra-Getij-Android.apk?raw=true) · [Android: installatie en bouwen / setup and build](android/README.md)**
+
 **[Bekijk de kust](https://rpg86x.github.io/astra-getij/) · [View the coast in English](https://rpg86x.github.io/astra-getij/?lang=en) · [Download macOS 1.0](https://rpg86x.github.io/astra-getij/Downloads/Astra-Getij-1.0-macOS.zip) · [Gumroad ☕](https://urbantechmonk.gumroad.com/coffee)**
 
 Volg de getijden bij Kijkduin, van de eerste ochtendgloed tot de lichten op de pier. Bekijk wanneer het water weer keert, hoe hard het waait en hoe hoog de golven op zee zijn.
